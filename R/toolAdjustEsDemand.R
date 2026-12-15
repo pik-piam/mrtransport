@@ -191,7 +191,9 @@ toolAdjustEsDemand <- function(dt, mapIso2region, completeData, filter, histSour
   # 2010 and 2015 numbers: 2010 85 mio instead of 62 mio, 2015 125 mio instead of 140 mio
   # plausibilityFix_CHN #plausibilityFix_LDV #plausibilityFix_Pass
 
-  carTypes <- c("Compact Car", "Large Car", "Large Car and SUV", "Midsize Car", "Mini Car", "Subcompact Car", "Van")
+  carTypes <- c(
+    "Lower Medium Car", "Large Car", "Large Car and SUV", "Upper Medium Car", "Mini Car", "Small Car", "Van"
+  )
 
   dt[univocalName %in% carTypes & region == "CHN" & period == 2010, value := 2.5 * value]
   dt[univocalName %in% carTypes & region == "CHN" & period == 2009, value := 2.3 * value]

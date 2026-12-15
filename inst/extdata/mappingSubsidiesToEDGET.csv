@@ -2,15 +2,15 @@ subsidiesVehicleType;subsidiesTechnology;univocalName;technology
 Car;BEV;Mini Car;BEV
 Car;FCEV;Mini Car;FCEV
 Car;PHEV;Mini Car;Hybrid electric
-Car;BEV;Subcompact Car;BEV
-Car;FCEV;Subcompact Car;FCEV
-Car;PHEV;Subcompact Car;Hybrid electric
-Car;BEV;Compact Car;BEV
-Car;FCEV;Compact Car;FCEV
-Car;PHEV;Compact Car;Hybrid electric
-Car;BEV;Midsize Car;BEV
-Car;FCEV;Midsize Car;FCEV
-Car;PHEV;Midsize Car;Hybrid electric
+Car;BEV;Small Car;BEV
+Car;FCEV;Small Car;FCEV
+Car;PHEV;Small Car;Hybrid electric
+Car;BEV;Lower Medium Car;BEV
+Car;FCEV;Lower Medium Car;FCEV
+Car;PHEV;Lower Medium Car;Hybrid electric
+Car;BEV;Upper Medium Car;BEV
+Car;FCEV;Upper Medium Car;FCEV
+Car;PHEV;Upper Medium Car;Hybrid electric
 Car;BEV;Large Car;BEV
 Car;FCEV;Large Car;FCEV
 Car;PHEV;Large Car;Hybrid electric

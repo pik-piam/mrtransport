@@ -148,9 +148,9 @@ toolAdjustNonFuelOPEXtrackedFleet <- function(dt, yrs, completeData, filter) {
   # Find missing values
   missingVan <- dt[is.na(value) & univocalName == "Van"]
   missingMini <- dt[is.na(value) & univocalName == "Mini Car"]
-  missingMid <- dt[is.na(value) & univocalName == "Midsize Car"]
-  missingSub <- dt[is.na(value) & univocalName == "Subcompact Car"]
-  missingCom <- dt[is.na(value) & univocalName == "Compact Car"]
+  missingMid <- dt[is.na(value) & univocalName == "Upper Medium Car"]
+  missingSub <- dt[is.na(value) & univocalName == "Small Car"]
+  missingCom <- dt[is.na(value) & univocalName == "Lower Medium Car"]
   missingLar <- dt[is.na(value) & univocalName == "Large Car"]
 
   # Get values of other vehicle types
@@ -160,13 +160,13 @@ toolAdjustNonFuelOPEXtrackedFleet <- function(dt, yrs, completeData, filter) {
   large <- dt[!is.na(value) & univocalName == "Large Car"]
   large <- large[, c("region", "technology", "period", "value")]
   setnames(large, "value", "large")
-  mid <- dt[!is.na(value) & univocalName == "Midsize Car"]
+  mid <- dt[!is.na(value) & univocalName == "Upper Medium Car"]
   mid <- mid[, c("region", "technology", "period", "value")]
   setnames(mid, "value", "mid")
-  sub <- dt[!is.na(value) & univocalName == "Subcompact Car"]
+  sub <- dt[!is.na(value) & univocalName == "Small Car"]
   sub <- sub[, c("region", "technology", "period", "value")]
   setnames(sub, "value", "sub")
-  com <- dt[!is.na(value) & univocalName == "Compact Car"]
+  com <- dt[!is.na(value) & univocalName == "Lower Medium Car"]
   com <- com[, c("region", "technology", "period", "value")]
   setnames(com, "value", "com")
   mini <- dt[!is.na(value) & univocalName == "Mini Car"]

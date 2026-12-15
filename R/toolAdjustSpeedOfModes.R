@@ -21,10 +21,10 @@ toolAdjustSpeedOfModes <- function(dt, completeData, filter) {
   dt[, check := NULL]
 
   #2: Add midsize car for missing regions
-  missingMid <- dt[is.na(value) & univocalName == "Midsize Car"]
-  mid <- dt[univocalName == "Subcompact Car" & region %in% unique(missingMid$region)]
-  mid[, univocalName := "Midsize Car"]
-  dt <- rbind(dt[!(is.na(value) & univocalName == "Midsize Car")], mid)
+  missingMid <- dt[is.na(value) & univocalName == "Upper Medium Car"]
+  mid <- dt[univocalName == "Small Car" & region %in% unique(missingMid$region)]
+  mid[, univocalName := "Upper Medium Car"]
+  dt <- rbind(dt[!(is.na(value) & univocalName == "Upper Medium Car")], mid)
 
   #3: Apply convergence in time to the fastest vehicle across regions
   dt[, maxSpeed := max(value[period == 2100]), by = c("univocalName")]

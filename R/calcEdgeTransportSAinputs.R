@@ -43,12 +43,12 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
                            "Walk")
 
   highResUnivocalNames <- c("Bus",
-                            "Compact Car",
+                            "Lower Medium Car",
                             "Large Car",
                             "Large Car and SUV",
-                            "Midsize Car",
+                            "Upper Medium Car",
                             "Mini Car",
-                            "Subcompact Car",
+                            "Small Car",
                             "Truck (0-3_5t)",
                             "Truck (18t)",
                             "Truck (26t)",

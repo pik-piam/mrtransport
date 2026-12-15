@@ -198,9 +198,9 @@ toolAdjustCAPEXtrackedFleet <- function(dt, ISOcountries, yrs, completeData, GDP
   # Find missing values
   missingVan <- dt[is.na(value) & univocalName == "Van"][, c("variable", "unit") := NULL]
   missingMini <- dt[is.na(value) & univocalName == "Mini Car"][, c("variable", "unit") := NULL]
-  missingMid <- dt[is.na(value) & univocalName == "Midsize Car"][, c("variable", "unit") := NULL]
-  missingSub <- dt[is.na(value) & univocalName == "Subcompact Car"][, c("variable", "unit") := NULL]
-  missingCom <- dt[is.na(value) & univocalName == "Compact Car"][, c("variable", "unit") := NULL]
+  missingMid <- dt[is.na(value) & univocalName == "Upper Medium Car"][, c("variable", "unit") := NULL]
+  missingSub <- dt[is.na(value) & univocalName == "Small Car"][, c("variable", "unit") := NULL]
+  missingCom <- dt[is.na(value) & univocalName == "Lower Medium Car"][, c("variable", "unit") := NULL]
   missingLar <- dt[is.na(value) & univocalName == "Large Car"][, c("variable", "unit") := NULL]
 
   # Get values of other vehicle types
@@ -212,15 +212,15 @@ toolAdjustCAPEXtrackedFleet <- function(dt, ISOcountries, yrs, completeData, GDP
   large <- large[, c("region", "technology", "variable", "period", "value")]
   setnames(large, "value", "large")
 
-  mid <- dt[!is.na(value) & univocalName == "Midsize Car"]
+  mid <- dt[!is.na(value) & univocalName == "Upper Medium Car"]
   mid <- mid[, c("region", "technology", "variable", "period", "value")]
   setnames(mid, "value", "mid")
 
-  sub <- dt[!is.na(value) & univocalName == "Subcompact Car"]
+  sub <- dt[!is.na(value) & univocalName == "Small Car"]
   sub <- sub[, c("region", "technology", "variable", "period", "value")]
   setnames(sub, "value", "sub")
 
-  com <- dt[!is.na(value) & univocalName == "Compact Car"]
+  com <- dt[!is.na(value) & univocalName == "Lower Medium Car"]
   com <- com[, c("region", "technology", "variable", "period", "value")]
   setnames(com, "value", "com")
 

@@ -29,11 +29,11 @@ trn_pass_road_LDV;Three-Wheeler;Liquids;Motorcycle (>250cc);Liquids
 trn_pass_road_LDV;Three-Wheeler;NG;Motorcycle (>250cc);Liquids
 trn_pass_road_LDV_2W;Motorcycle (50-250cc);BEV;Motorcycle (50-250cc);BEV
 trn_pass_road_LDV_2W;Motorcycle (50-250cc);Liquids;Motorcycle (50-250cc);Liquids
-trn_pass_road_LDV_4W;Compact Car;BEV;Compact Car;BEV
-trn_pass_road_LDV_4W;Compact Car;FCEV;Compact Car;FCEV
-trn_pass_road_LDV_4W;Compact Car;Hybrid Liquids;Compact Car;Hybrid electric
-trn_pass_road_LDV_4W;Compact Car;Liquids;Compact Car;Liquids
-trn_pass_road_LDV_4W;Compact Car;NG;Compact Car;Gases
+trn_pass_road_LDV_4W;Compact Car;BEV;Lower Medium Car;BEV
+trn_pass_road_LDV_4W;Compact Car;FCEV;Lower Medium Car;FCEV
+trn_pass_road_LDV_4W;Compact Car;Hybrid Liquids;Lower Medium Car;Hybrid electric
+trn_pass_road_LDV_4W;Compact Car;Liquids;Lower Medium Car;Liquids
+trn_pass_road_LDV_4W;Compact Car;NG;Lower Medium Car;Gases
 trn_pass_road_LDV_4W;Mini Car;BEV;Mini Car;BEV
 trn_pass_road_LDV_4W;Mini Car;FCEV;Mini Car;FCEV
 trn_pass_road_LDV_4W;Mini Car;Hybrid Liquids;Mini Car;Hybrid electric
@@ -44,16 +44,16 @@ trn_pass_road_LDV_4W;Multipurpose Vehicle;FCEV;Large Car and SUV;FCEV
 trn_pass_road_LDV_4W;Multipurpose Vehicle;Hybrid Liquids;Large Car and SUV;Hybrid electric
 trn_pass_road_LDV_4W;Multipurpose Vehicle;Liquids;Large Car and SUV;Liquids
 trn_pass_road_LDV_4W;Multipurpose Vehicle;NG;Large Car and SUV;Gases
-trn_pass_road_LDV_4W;Multipurpose Vehicle;BEV;Subcompact Car;BEV
-trn_pass_road_LDV_4W;Multipurpose Vehicle;FCEV;Subcompact Car;FCEV
-trn_pass_road_LDV_4W;Multipurpose Vehicle;Hybrid Liquids;Subcompact Car;Hybrid electric
-trn_pass_road_LDV_4W;Multipurpose Vehicle;Liquids;Subcompact Car;Liquids
-trn_pass_road_LDV_4W;Multipurpose Vehicle;NG;Subcompact Car;Gases
-trn_pass_road_LDV_4W;Subcompact Car;BEV;Subcompact Car;BEV
-trn_pass_road_LDV_4W;Subcompact Car;FCEV;Subcompact Car;FCEV
-trn_pass_road_LDV_4W;Subcompact Car;Hybrid Liquids;Subcompact Car;Hybrid electric
-trn_pass_road_LDV_4W;Subcompact Car;Liquids;Subcompact Car;Liquids
-trn_pass_road_LDV_4W;Subcompact Car;NG;Subcompact Car;Gases
+trn_pass_road_LDV_4W;Multipurpose Vehicle;BEV;Small Car;BEV
+trn_pass_road_LDV_4W;Multipurpose Vehicle;FCEV;Small Car;FCEV
+trn_pass_road_LDV_4W;Multipurpose Vehicle;Hybrid Liquids;Small Car;Hybrid electric
+trn_pass_road_LDV_4W;Multipurpose Vehicle;Liquids;Small Car;Liquids
+trn_pass_road_LDV_4W;Multipurpose Vehicle;NG;Small Car;Gases
+trn_pass_road_LDV_4W;Subcompact Car;BEV;Small Car;BEV
+trn_pass_road_LDV_4W;Subcompact Car;FCEV;Small Car;FCEV
+trn_pass_road_LDV_4W;Subcompact Car;Hybrid Liquids;Small Car;Hybrid electric
+trn_pass_road_LDV_4W;Subcompact Car;Liquids;Small Car;Liquids
+trn_pass_road_LDV_4W;Subcompact Car;NG;Small Car;Gases
 trn_shipping_intl;International Ship;Liquids;International Ship;Liquids
 trn_freight_road;Truck (0-1t);Liquids;Truck (0-3_5t);Liquids
 trn_freight_road;Truck (0-1t);NG;Truck (0-3_5t);Gases
@@ -84,11 +84,11 @@ trn_pass_road_LDV_4W;Light Truck and SUV;FCEV;Large Car and SUV;FCEV
 trn_pass_road_LDV_4W;Light Truck and SUV;Hybrid Liquids;Large Car and SUV;Hybrid electric
 trn_pass_road_LDV_4W;Light Truck and SUV;Liquids;Large Car and SUV;Liquids
 trn_pass_road_LDV_4W;Light Truck and SUV;NG;Large Car and SUV;Gases
-trn_pass_road_LDV_4W;Midsize Car;BEV;Midsize Car;BEV
-trn_pass_road_LDV_4W;Midsize Car;FCEV;Midsize Car;FCEV
-trn_pass_road_LDV_4W;Midsize Car;Hybrid Liquids;Midsize Car;Hybrid electric
-trn_pass_road_LDV_4W;Midsize Car;Liquids;Midsize Car;Liquids
-trn_pass_road_LDV_4W;Midsize Car;NG;Midsize Car;Gases
+trn_pass_road_LDV_4W;Midsize Car;BEV;Upper Medium Car;BEV
+trn_pass_road_LDV_4W;Midsize Car;FCEV;Upper Medium Car;FCEV
+trn_pass_road_LDV_4W;Midsize Car;Hybrid Liquids;Upper Medium Car;Hybrid electric
+trn_pass_road_LDV_4W;Midsize Car;Liquids;Upper Medium Car;Liquids
+trn_pass_road_LDV_4W;Midsize Car;NG;Upper Medium Car;Gases
 trn_freight_road;Truck (0-4_5t);Liquids;Truck (0-3_5t);Liquids
 trn_freight_road;Truck (0-4_5t);NG;Truck (0-3_5t);Gases
 trn_freight_road;Truck (4_5-15t);Liquids;Truck (7_5t);Liquids

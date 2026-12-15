@@ -35,10 +35,15 @@ toolAdjustEnergyIntensityIndia <- function(dt, step = c("Liquids", "BEV")) {
 
   # One factor per group of classes (names: classes, values: groups), so that the vkm-weighted (A18) mean in `year`
   # equals the group's target; ratios between the classes and the trend stay
+  # the assumptions table (A18) names the IND LDV 4W classes as before the class renaming
+  assumptionName <- function(x) {
+    renamed <- c("Small Car" = "Subcompact Car", "Lower Medium Car" = "Compact Car")
+    ifelse(x %in% names(renamed), renamed[x], x)
+  }
   scaleGroups <- function(dt, groups, targetID, tech, year) {
     groupsIND <- data.table(univocalName = names(groups), group = unname(groups))
     groupsIND[, target := toolGetAssumption(targetID)[group]]
-    groupsIND[, vkmShare := toolGetAssumption("A18")[univocalName]]
+    groupsIND[, vkmShare := toolGetAssumption("A18")[assumptionName(univocalName)]]
     groupsIND <- merge(groupsIND, dt[region == "IND" & period == year & technology == tech,
                                      .(univocalName, raw = value)], by = "univocalName")
     if (nrow(groupsIND) != length(groups) || anyNA(groupsIND)) {
@@ -50,8 +55,8 @@ toolAdjustEnergyIntensityIndia <- function(dt, step = c("Liquids", "BEV")) {
        value := value * factors[univocalName]]
     dt
   }
-  ldvGroups <- c("Mini Car" = "trn_pass_road_LDV_4W", "Subcompact Car" = "trn_pass_road_LDV_4W",
-                 "Compact Car" = "trn_pass_road_LDV_4W", "Large Car and SUV" = "trn_pass_road_LDV_4W",
+  ldvGroups <- c("Mini Car" = "trn_pass_road_LDV_4W", "Small Car" = "trn_pass_road_LDV_4W",
+                 "Lower Medium Car" = "trn_pass_road_LDV_4W", "Large Car and SUV" = "trn_pass_road_LDV_4W",
                  "Moped" = "trn_pass_road_LDV_2W", "Motorcycle (50-250cc)" = "trn_pass_road_LDV_2W")
 
   if (step == "BEV") {
