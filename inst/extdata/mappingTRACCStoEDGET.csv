@@ -16,11 +16,11 @@ Passenger cars;Lower-Medium;Gasoline;Lower Medium Car;Liquids
 Passenger cars;Lower-Medium;CNG;Lower Medium Car;Gases
 Passenger cars;Lower-Medium;LPG;Lower Medium Car;Gases
 Passenger cars;Executive;Other;;
-Passenger cars;Executive;Diesel;Large Car and SUV;Liquids
-Passenger cars;Executive;Flexi-fuel;Large Car and SUV;Liquids
-Passenger cars;Executive;Gasoline;Large Car and SUV;Liquids
-Passenger cars;Executive;CNG;Large Car and SUV;Gases
-Passenger cars;Executive;LPG;Large Car and SUV;Gases
+Passenger cars;Executive;Diesel;Large Car;Liquids
+Passenger cars;Executive;Flexi-fuel;Large Car;Liquids
+Passenger cars;Executive;Gasoline;Large Car;Liquids
+Passenger cars;Executive;CNG;Large Car;Gases
+Passenger cars;Executive;LPG;Large Car;Gases
 Passenger cars;Upper-Medium;Other;;
 Passenger cars;Upper-Medium;Diesel;Upper Medium Car;Liquids
 Passenger cars;Upper-Medium;Flexi-fuel;Upper Medium Car;Liquids

@@ -110,9 +110,9 @@ toolAdjustEnergyIntensity <- function(dt, regionTRACCS, TrendsEnIntPSI, filter, 
   BEVmotAll[is.na(value), value := mean][, c("TRACCS", "mean") := NULL]
   dt <- rbind(dt[!(univocalName == "Motorcycle (>250cc)" & technology == "BEV")], BEVmotAll)
 
-  # d) Energy intensity for large cars is not provided by PSI, hence some nonTRACCS countries are missing
-  # alternative technologies for Large cars
-  enIntLargeCar <- unique(dt[univocalName == "Large Car and SUV",
+  # d) Energy intensity for Large Cars is not provided by PSI in regions with a body-type class
+  # (Light Truck and SUV), hence some nonTRACCS countries are missing alternative technologies for Large Cars
+  enIntLargeCar <- unique(dt[univocalName == "Light Truck and SUV",
                              c("region", "period", "technology", "value")])
   setnames(enIntLargeCar, "value", "enIntLargeCarSUV")
   dt4W <- merge.data.table(dt[univocalName %in% filter$trn_pass_road_LDV_4W], enIntLargeCar,

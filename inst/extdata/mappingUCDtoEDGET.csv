@@ -74,11 +74,11 @@ Passenger;LDV_4W;Compact Car;Hybrid Liquids;Liquids;Lower Medium Car;Hybrid elec
 Passenger;LDV_4W;Compact Car;NG;Natural Gas;Lower Medium Car;Gases
 Passenger;LDV_4W;Compact Car;BEV;Electricity;Lower Medium Car;BEV
 Passenger;LDV_4W;Compact Car;FCEV;Hydrogen;Lower Medium Car;FCEV
-Passenger;LDV_4W;Multipurpose Vehicle;Liquids;Liquids;Large Car and SUV;Liquids
-Passenger;LDV_4W;Multipurpose Vehicle;Hybrid Liquids;Liquids;Large Car and SUV;Hybrid electric
-Passenger;LDV_4W;Multipurpose Vehicle;NG;Natural Gas;Large Car and SUV;Gases
-Passenger;LDV_4W;Multipurpose Vehicle;BEV;Electricity;Large Car and SUV;BEV
-Passenger;LDV_4W;Multipurpose Vehicle;FCEV;Hydrogen;Large Car and SUV;FCEV
+Passenger;LDV_4W;Multipurpose Vehicle;Liquids;Liquids;Light Truck and SUV;Liquids
+Passenger;LDV_4W;Multipurpose Vehicle;Hybrid Liquids;Liquids;Light Truck and SUV;Hybrid electric
+Passenger;LDV_4W;Multipurpose Vehicle;NG;Natural Gas;Light Truck and SUV;Gases
+Passenger;LDV_4W;Multipurpose Vehicle;BEV;Electricity;Light Truck and SUV;BEV
+Passenger;LDV_4W;Multipurpose Vehicle;FCEV;Hydrogen;Light Truck and SUV;FCEV
 Passenger;LDV_2W;Motorcycle (>250cc);Liquids;Liquids;Motorcycle (>250cc);Liquids
 Passenger;LDV_2W;Motorcycle (>250cc);BEV;Electricity;Motorcycle (>250cc);BEV
 Passenger;LDV_4W;Midsize Car;Liquids;Liquids;Upper Medium Car;Liquids
@@ -91,22 +91,22 @@ Passenger;LDV_4W;Large Car;Hybrid Liquids;Liquids;Large Car;Hybrid electric
 Passenger;LDV_4W;Large Car;NG;Natural Gas;Large Car;Gases
 Passenger;LDV_4W;Large Car;BEV;Electricity;Large Car;BEV
 Passenger;LDV_4W;Large Car;FCEV;Hydrogen;Large Car;FCEV
-Passenger;LDV_4W;Light Truck and SUV;Liquids;Liquids;Large Car and SUV;Liquids
-Passenger;LDV_4W;Light Truck and SUV;Hybrid Liquids;Liquids;Large Car and SUV;Hybrid electric
-Passenger;LDV_4W;Light Truck and SUV;NG;Natural Gas;Large Car and SUV;Gases
-Passenger;LDV_4W;Light Truck and SUV;BEV;Electricity;Large Car and SUV;BEV
-Passenger;LDV_4W;Light Truck and SUV;FCEV;Hydrogen;Large Car and SUV;FCEV
-Passenger;LDV_4W;Van;Liquids;Liquids;Van;Liquids
-Passenger;LDV_4W;Van;Hybrid Liquids;Liquids;Van;Hybrid electric
-Passenger;LDV_4W;Van;NG;Natural Gas;Van;Gases
-Passenger;LDV_4W;Van;BEV;Electricity;Van;BEV
-Passenger;LDV_4W;Van;FCEV;Hydrogen;Van;FCEV
+Passenger;LDV_4W;Light Truck and SUV;Liquids;Liquids;Light Truck and SUV;Liquids
+Passenger;LDV_4W;Light Truck and SUV;Hybrid Liquids;Liquids;Light Truck and SUV;Hybrid electric
+Passenger;LDV_4W;Light Truck and SUV;NG;Natural Gas;Light Truck and SUV;Gases
+Passenger;LDV_4W;Light Truck and SUV;BEV;Electricity;Light Truck and SUV;BEV
+Passenger;LDV_4W;Light Truck and SUV;FCEV;Hydrogen;Light Truck and SUV;FCEV
+Passenger;LDV_4W;Van;Liquids;Liquids;Light Truck and SUV;Liquids
+Passenger;LDV_4W;Van;Hybrid Liquids;Liquids;Light Truck and SUV;Hybrid electric
+Passenger;LDV_4W;Van;NG;Natural Gas;Light Truck and SUV;Gases
+Passenger;LDV_4W;Van;BEV;Electricity;Light Truck and SUV;BEV
+Passenger;LDV_4W;Van;FCEV;Hydrogen;Light Truck and SUV;FCEV
 Passenger;LDV_2W;Motorcycle (50-250cc);Liquids;Liquids;Motorcycle (50-250cc);Liquids
-Passenger;LDV_4W;Large Car and SUV;Liquids;Liquids;Large Car and SUV;Liquids
-Passenger;LDV_4W;Large Car and SUV;Hybrid Liquids;Liquids;Large Car and SUV;Hybrid electric
-Passenger;LDV_4W;Large Car and SUV;NG;Natural Gas;Large Car and SUV;Gases
-Passenger;LDV_4W;Large Car and SUV;BEV;Electricity;Large Car and SUV;BEV
-Passenger;LDV_4W;Large Car and SUV;FCEV;Hydrogen;Large Car and SUV;FCEV
+Passenger;LDV_4W;Large Car and SUV;Liquids;Liquids;Large Car;Liquids
+Passenger;LDV_4W;Large Car and SUV;Hybrid Liquids;Liquids;Large Car;Hybrid electric
+Passenger;LDV_4W;Large Car and SUV;NG;Natural Gas;Large Car;Gases
+Passenger;LDV_4W;Large Car and SUV;BEV;Electricity;Large Car;BEV
+Passenger;LDV_4W;Large Car and SUV;FCEV;Hydrogen;Large Car;FCEV
 Passenger;LDV_2W;Moped;Liquids;Liquids;Moped;Liquids
 Passenger;LDV_2W;Moped;BEV;Electricity;Moped;BEV
 Passenger;LDV_2W;Scooter;Liquids;Liquids;Moped;Liquids

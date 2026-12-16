@@ -144,66 +144,8 @@ toolAdjustNonFuelOPEXtrackedFleet <- function(dt, yrs, completeData, filter) {
   trucksKOR <- dt[region == "TWN" & univocalName %in% filter$trn_freight_road][, region := "KOR"]
   dt <- rbind(dt, trucksKOR)
 
-  # 3b: Some car vehicle classes are missing as well and are replaced by other vehicle classes
-  # Find missing values
-  missingVan <- dt[is.na(value) & univocalName == "Van"]
-  missingMini <- dt[is.na(value) & univocalName == "Mini Car"]
-  missingMid <- dt[is.na(value) & univocalName == "Upper Medium Car"]
-  missingSub <- dt[is.na(value) & univocalName == "Small Car"]
-  missingCom <- dt[is.na(value) & univocalName == "Lower Medium Car"]
-  missingLar <- dt[is.na(value) & univocalName == "Large Car"]
-
-  # Get values of other vehicle types
-  SUV <- dt[!is.na(value) & univocalName == "Large Car and SUV"]
-  SUV <- SUV[, c("region", "technology", "period", "value")]
-  setnames(SUV, "value", "SUV")
-  large <- dt[!is.na(value) & univocalName == "Large Car"]
-  large <- large[, c("region", "technology", "period", "value")]
-  setnames(large, "value", "large")
-  mid <- dt[!is.na(value) & univocalName == "Upper Medium Car"]
-  mid <- mid[, c("region", "technology", "period", "value")]
-  setnames(mid, "value", "mid")
-  sub <- dt[!is.na(value) & univocalName == "Small Car"]
-  sub <- sub[, c("region", "technology", "period", "value")]
-  setnames(sub, "value", "sub")
-  com <- dt[!is.na(value) & univocalName == "Lower Medium Car"]
-  com <- com[, c("region", "technology", "period", "value")]
-  setnames(com, "value", "com")
-  mini <- dt[!is.na(value) & univocalName == "Mini Car"]
-  mini <- mini[, c("region", "technology", "period", "value")]
-  setnames(mini, "value", "mini")
-
-  #Assign values of other vehicle types (step by step)
-  missingVan <- merge.data.table(missingVan, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  missingVan[, value := SUV][, SUV := NULL]
-  missingMini <- merge.data.table(missingMini, sub, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini <- merge.data.table(missingMini, com, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini <- merge.data.table(missingMini, mid, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini <- merge.data.table(missingMini, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini[, value := sub][, sub := NULL]
-  missingMini[is.na(value), value := com][, com := NULL]
-  missingMini[is.na(value), value := mid][, mid := NULL]
-  # this applies only to Saint Pierre and Miquelon (SPM) -> fairly small
-  # (SPM has data for midsize cars in the UCD database, but is listed in EDGE-T as a country
-  # without midsize cars) -> after a data update, the country specific vehicle map should be checked again
-  missingMini[is.na(value), value := SUV][, SUV := NULL]
-  missingMid <- merge.data.table(missingMid, com, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMid[, value := com][, com := NULL]
-  missingSub <- merge.data.table(missingSub, com, by = c("region", "technology", "period"), all.x = TRUE)
-  missingSub <- merge.data.table(missingSub, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  missingSub[, value := com][, com := NULL]
-  # This again only applies to SPM
-  missingSub[is.na(value), value := SUV][, SUV := NULL]
-  missingCom <- merge.data.table(missingCom, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  # This again only applies to SPM
-  missingCom[, value := SUV][, SUV := NULL]
-  missingLar <- merge.data.table(missingLar, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  missingLar[, value := SUV][, SUV := NULL]
-
-  missing4W <- rbind(missingVan, missingMini, missingMid, missingSub, missingCom, missingLar)
-  missing4W[is.na(variable), variable := "Operating costs (total non-fuel)"]
-  missing4W[is.na(unit), unit := unique(dt[!(is.na(value))]$unit)]
-  dt <- rbind(dt[!(is.na(value) & univocalName %in% filter$trn_pass_road_LDV_4W)], missing4W)
+  # 3b: Some car vehicle classes are missing as well and are filled with the values of the nearest class
+  dt <- toolFillLDV4WclassGaps(dt)
 
   return(dt)
 }

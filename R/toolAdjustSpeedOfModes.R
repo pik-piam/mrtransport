@@ -20,7 +20,7 @@ toolAdjustSpeedOfModes <- function(dt, completeData, filter) {
                          all.y = TRUE, allow.cartesian = TRUE)
   dt[, check := NULL]
 
-  #2: Add midsize car for missing regions
+  #2: Add Upper Medium Car for missing regions
   missingMid <- dt[is.na(value) & univocalName == "Upper Medium Car"]
   mid <- dt[univocalName == "Small Car" & region %in% unique(missingMid$region)]
   mid[, univocalName := "Upper Medium Car"]

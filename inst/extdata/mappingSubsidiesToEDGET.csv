@@ -14,6 +14,6 @@ Car;PHEV;Upper Medium Car;Hybrid electric
 Car;BEV;Large Car;BEV
 Car;FCEV;Large Car;FCEV
 Car;PHEV;Large Car;Hybrid electric
-Car;BEV;Large Car and SUV;BEV
-Car;FCEV;Large Car and SUV;FCEV
-Car;PHEV;Large Car and SUV;Hybrid electric
+Car;BEV;Light Truck and SUV;BEV
+Car;FCEV;Light Truck and SUV;FCEV
+Car;PHEV;Light Truck and SUV;Hybrid electric

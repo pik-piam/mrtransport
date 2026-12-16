@@ -194,86 +194,8 @@ toolAdjustCAPEXtrackedFleet <- function(dt, ISOcountries, yrs, completeData, GDP
   trucksKOR <- dt[region == "TWN" & univocalName %in% filter$trn_freight_road][, region := "KOR"]
   dt <- rbind(dt, trucksKOR)
 
-  # 5b: Some car vehicle classes are missing as well and are replaced by other vehicle classes
-  # Find missing values
-  missingVan <- dt[is.na(value) & univocalName == "Van"][, c("variable", "unit") := NULL]
-  missingMini <- dt[is.na(value) & univocalName == "Mini Car"][, c("variable", "unit") := NULL]
-  missingMid <- dt[is.na(value) & univocalName == "Upper Medium Car"][, c("variable", "unit") := NULL]
-  missingSub <- dt[is.na(value) & univocalName == "Small Car"][, c("variable", "unit") := NULL]
-  missingCom <- dt[is.na(value) & univocalName == "Lower Medium Car"][, c("variable", "unit") := NULL]
-  missingLar <- dt[is.na(value) & univocalName == "Large Car"][, c("variable", "unit") := NULL]
-
-  # Get values of other vehicle types
-  SUV <- dt[!is.na(value) & univocalName == "Large Car and SUV"]
-  SUV <- SUV[, c("region", "technology", "variable", "period", "value")]
-  setnames(SUV, "value", "SUV")
-
-  large <- dt[!is.na(value) & univocalName == "Large Car"]
-  large <- large[, c("region", "technology", "variable", "period", "value")]
-  setnames(large, "value", "large")
-
-  mid <- dt[!is.na(value) & univocalName == "Upper Medium Car"]
-  mid <- mid[, c("region", "technology", "variable", "period", "value")]
-  setnames(mid, "value", "mid")
-
-  sub <- dt[!is.na(value) & univocalName == "Small Car"]
-  sub <- sub[, c("region", "technology", "variable", "period", "value")]
-  setnames(sub, "value", "sub")
-
-  com <- dt[!is.na(value) & univocalName == "Lower Medium Car"]
-  com <- com[, c("region", "technology", "variable", "period", "value")]
-  setnames(com, "value", "com")
-
-  mini <- dt[!is.na(value) & univocalName == "Mini Car"]
-  mini <- mini[, c("region", "technology", "variable", "period", "value")]
-  setnames(mini, "value", "mini")
-
-  # Assign values of other vehicle types (step by step)
-  missingVan <- merge.data.table(missingVan, SUV, by = c("region", "technology", "period"),
-                                 all.x = TRUE, allow.cartesian = TRUE)
-  missingVan[, value := SUV][, SUV := NULL]
-
-  missingMini1 <- merge.data.table(missingMini, sub, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini1[, value := sub][, sub := NULL]
-  missingMini2 <- copy(missingMini1[is.na(value)])[, variable := NULL]
-  missingMini1 <- missingMini1[!is.na(value)]
-  missingMini2 <- merge.data.table(missingMini2, com, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini2[, value := com][, com := NULL]
-  missingMini3 <- copy(missingMini2[is.na(value)])[, variable := NULL]
-  missingMini2 <- missingMini2[!is.na(value)]
-  missingMini3 <- merge.data.table(missingMini3, mid, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMini3[, value := mid][, mid := NULL]
-  missingMini4 <- copy(missingMini3[is.na(value)])[, variable := NULL]
-  missingMini3 <- missingMini3[!is.na(value)]
-  missingMini4 <- merge.data.table(missingMini4, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  # this applies only to Saint Pierre and Miquelon (SPM)
-  # -> fairly small (SPM has data for midsize cars in the UCD database, but is listed in EDGE-T as a country
-  # without midsize cars) -> after a data update, the country specific vehicle map should be checked again
-  missingMini4[is.na(value), value := SUV][, SUV := NULL]
-  missingMini <- rbind(missingMini1, missingMini2, missingMini3, missingMini4)
-
-  missingMid <- merge.data.table(missingMid, com, by = c("region", "technology", "period"), all.x = TRUE)
-  missingMid[, value := com][, com := NULL]
-
-  missingSub1 <- merge.data.table(missingSub, com, by = c("region", "technology", "period"), all.x = TRUE)
-  missingSub1[, value := com][, com := NULL]
-  missingSub2 <- copy(missingSub1[is.na(value)])[, variable := NULL]
-  missingSub1 <- missingSub1[!is.na(value)]
-  missingSub2 <- merge.data.table(missingSub2, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  # This again only applies to SPM
-  missingSub2[, value := SUV][, SUV := NULL]
-  missingSub <- rbind(missingSub1, missingSub2)
-
-  missingCom <- merge.data.table(missingCom, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  # This again only applies to SPM
-  missingCom[, value := SUV][, SUV := NULL]
-
-  missingLar <- merge.data.table(missingLar, SUV, by = c("region", "technology", "period"), all.x = TRUE)
-  missingLar[, value := SUV][, SUV := NULL]
-
-  missing4W <- rbind(missingVan, missingMini, missingMid, missingSub, missingCom, missingLar)
-  missing4W[, unit := unique(dt[!(is.na(value))]$unit)]
-  dt <- rbind(dt[!(is.na(value) & univocalName %in% filter$trn_pass_road_LDV_4W)], missing4W)[, check := NULL]
+  # 5b: Some car vehicle classes are missing as well and are filled with the values of the nearest class
+  dt <- toolFillLDV4WclassGaps(dt)[, check := NULL]
 
   # 5: Lower the prices for LDW 4 Wheelers depending on the GDP to represent a 2nd hand vehicle market
   convfact <- GDPuc::toolConvertSingle(x = 1, iso3c = "USA",  unit_in = "constant 2005 Int$PPP",

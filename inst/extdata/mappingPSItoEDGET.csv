@@ -1,18 +1,18 @@
 vehicleTypePSI;technologyPSI;univocalName;technology
-Large;BEV;Large Car and SUV;BEV
-Large;FCEV;Large Car and SUV;FCEV
-Large;HEV-p;Large Car and SUV;Hybrid electric
-Large;ICEV-d;Large Car and SUV;Liquids
-Large;ICEV-g;Large Car and SUV;Gases
-Large;ICEV-p;Large Car and SUV;Liquids
-Large;PHEV-c;;
-Large;PHEV-e;;
 Large;BEV;Large Car;BEV
 Large;FCEV;Large Car;FCEV
 Large;HEV-p;Large Car;Hybrid electric
 Large;ICEV-d;Large Car;Liquids
 Large;ICEV-g;Large Car;Gases
 Large;ICEV-p;Large Car;Liquids
+Large;PHEV-c;;
+Large;PHEV-e;;
+Large;BEV;Light Truck and SUV;BEV
+Large;FCEV;Light Truck and SUV;FCEV
+Large;HEV-p;Light Truck and SUV;Hybrid electric
+Large;ICEV-d;Light Truck and SUV;Liquids
+Large;ICEV-g;Light Truck and SUV;Gases
+Large;ICEV-p;Light Truck and SUV;Liquids
 Lower medium;BEV;Lower Medium Car;BEV
 Lower medium;FCEV;Lower Medium Car;FCEV
 Lower medium;HEV-p;Lower Medium Car;Hybrid electric
@@ -53,12 +53,12 @@ Small;ICEV-g;Small Car;Gases
 Small;ICEV-p;Small Car;Liquids
 Small;PHEV-e;;
 Small;PHEV-c;;
-Van;BEV;Van;BEV
-Van;FCEV;Van;FCEV
-Van;HEV-p;Van;Hybrid electric
-Van;ICEV-d;Van;Liquids
-Van;ICEV-g;Van;Gases
-Van;ICEV-p;Van;Liquids
+Van;BEV;;
+Van;FCEV;;
+Van;HEV-p;;
+Van;ICEV-d;;
+Van;ICEV-g;;
+Van;ICEV-p;;
 Van;PHEV-e;;
 Van;PHEV-c;;
 3_5t;BEV;Truck (0-3_5t);BEV
@@ -103,13 +103,14 @@ Van;PHEV-c;;
 60t;ICEV-d;;
 60t;ICEV-g;;
 60t;PHEV-c;;
-Large;PHEV;Large Car and SUV;Hybrid electric
+Large;PHEV;Large Car;Hybrid electric
+Large;PHEV;Light Truck and SUV;Hybrid electric
 Lower medium;PHEV;Lower Medium Car;Hybrid electric
 Medium;PHEV;Upper Medium Car;Hybrid electric
 Mini;PHEV;Mini Car;Hybrid electric
 SUV;PHEV;;
 Small;PHEV;Small Car;Hybrid electric
-Van;PHEV;Van;Hybrid electric
+Van;PHEV;;
 3_5t;PHEV;;
 7_5t;PHEV;;
 18t;PHEV;;

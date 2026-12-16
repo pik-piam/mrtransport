@@ -37,7 +37,8 @@ toolAdjustEnergyIntensityIndia <- function(dt, step = c("Liquids", "BEV")) {
   # equals the group's target; ratios between the classes and the trend stay
   # the assumptions table (A18) names the IND LDV 4W classes as before the class renaming
   assumptionName <- function(x) {
-    renamed <- c("Small Car" = "Subcompact Car", "Lower Medium Car" = "Compact Car")
+    renamed <- c("Small Car" = "Subcompact Car", "Lower Medium Car" = "Compact Car",
+                 "Light Truck and SUV" = "Large Car and SUV")
     ifelse(x %in% names(renamed), renamed[x], x)
   }
   scaleGroups <- function(dt, groups, targetID, tech, year) {
@@ -56,7 +57,7 @@ toolAdjustEnergyIntensityIndia <- function(dt, step = c("Liquids", "BEV")) {
     dt
   }
   ldvGroups <- c("Mini Car" = "trn_pass_road_LDV_4W", "Small Car" = "trn_pass_road_LDV_4W",
-                 "Lower Medium Car" = "trn_pass_road_LDV_4W", "Large Car and SUV" = "trn_pass_road_LDV_4W",
+                 "Lower Medium Car" = "trn_pass_road_LDV_4W", "Light Truck and SUV" = "trn_pass_road_LDV_4W",
                  "Moped" = "trn_pass_road_LDV_2W", "Motorcycle (50-250cc)" = "trn_pass_road_LDV_2W")
 
   if (step == "BEV") {

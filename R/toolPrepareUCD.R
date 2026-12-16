@@ -37,19 +37,22 @@ toolPrepareUCD <- function(x, subtype) {
   weight <- magpie2dt(weight)[, c("unit", "period", "variable") := NULL]
   setnames(weight, "value", "fe")
 
-  # some technologies have zero or no demand for certain countries
-  #-> set to 1 so that they are equally considered
-  #e.g. CNG and LPG are both mapped on NG. In most countries the population of NG Trucks is zero.
-  #To keep the information on the energy Intensity nevertheless for these countries, both NG and LPG
-  #get a 1 as weight and are thus considered equally when calculating the energy Intensity of NG Trucks
-  weight[fe == 0, fe := 1]
-  weight[is.na(fe), fe := 1]
 
   dt <- magpie2dt(x)
+  # LDV 4W classes that are absent in a country are mapped to the nearest present class, e.g. Mini Car to
+  # Small Car and Van to Large Car in Europe (declared in mapCountrySpecificVehicleTypes.csv, see the help page of
+  # toolLDV4WclassPresence())
+  mappingUCD <- mappingUCD[rep(seq_len(.N), times = length(unique(dt$region)))]
+  mappingUCD[, region := rep(unique(dt$region), each = nrow(mappingUCDraw))]
+  mappingUCD <- toolRemapLDV4Wclasses(mappingUCD)
+  setkey(mappingUCD, region, UCD_sector, mode, size_class, UCD_technology, UCD_fuel)
   setkey(dt, region, UCD_sector, mode, size_class, UCD_technology, UCD_fuel, period)
   setkey(weight, region, UCD_sector, mode, size_class, UCD_technology, UCD_fuel)
   if (subtype %in% c("energyIntensity", "loadFactor", "CAPEX", "nonFuelOPEX",
                      "CAPEXandNonFuelOPEX", "OperatingSubsidies")) {
+    # technologies without final energy (e.g. CNG and LPG trucks, both mapped to NG, in most countries) are weighted
+    # with the final energy of their size class
+    weight <- toolFillClassWeights(weight, "fe", c("region", "UCD_sector", "mode", "size_class"))
     dt <- merge.data.table(dt, weight, all.x = TRUE)
     dt <- merge.data.table(dt, mappingUCD, all.x = TRUE)
     if (rickshawIND) {
@@ -59,9 +62,9 @@ toolPrepareUCD <- function(x, subtype) {
     dt <- unique(dt[, .(value = sum(value * fe) / sum(fe)),
                     c("region", "period", "univocalName", "technology", "variable", "unit")])
   } else if (subtype == "annualMileage") {
-    #Annual mileage is not technology/fuel specific in UCD
+    #Annual mileage is not technology/fuel specific in UCD: weight is the final energy of the size class, 1 if zero
     dt <- unique(dt[, c("UCD_technology", "UCD_fuel") := NULL])
-    weight <- weight[, .(fe = sum(fe)), by = .(region, UCD_sector, mode, size_class)]
+    weight <- weight[, .(fe = sum(fe)), by = .(region, UCD_sector, mode, size_class)][fe == 0, fe := 1]
     dt <- merge.data.table(dt, weight, all.x = TRUE, allow.cartesian = TRUE)
     dt <- merge.data.table(dt, mappingUCD, all.x = TRUE, allow.cartesian = TRUE)
     dt <- dt[!univocalName == ""]

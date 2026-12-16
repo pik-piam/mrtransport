@@ -2,6 +2,8 @@
 
 export(toolAggregateVehicleTypes)
 export(toolIEAharmonization)
+export(toolLDV4WclassPresence)
+export(toolLDV4Wclasses)
 export(toolPrepareEurostatEnergyCountryDataSheets)
 export(toolPrepareGCAM)
 export(toolPreparePSI)

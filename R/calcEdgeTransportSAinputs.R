@@ -43,18 +43,12 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
                            "Walk")
 
   highResUnivocalNames <- c("Bus",
-                            "Lower Medium Car",
-                            "Large Car",
-                            "Large Car and SUV",
-                            "Upper Medium Car",
-                            "Mini Car",
-                            "Small Car",
+                            toolLDV4Wclasses(),
                             "Truck (0-3_5t)",
                             "Truck (18t)",
                             "Truck (26t)",
                             "Truck (40t)",
-                            "Truck (7_5t)",
-                            "Van")
+                            "Truck (7_5t)")
 
   # decisionTree.csv contains all possible branches of the decision tree
   decisionTree <- fread(system.file("extdata/decisionTree.csv", package = "mrtransport", mustWork = TRUE))
@@ -70,6 +64,9 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
 
   completeDataSet <- merge.data.table(decisionOptions, ISOcountries, by = "spatial", allow.cartesian = TRUE)
   completeDataSet[, spatial := NULL]
+  # mapCountrySpecificVehicleTypes.csv declares the vehicle types of every country (the country specific decision
+  # tree); the input data are checked against it. The LDV 4W rows follow the presence rule documented in
+  # the help page of toolLDV4WclassPresence() (checked at the end of the historical energy service demand).
   mapCountrySpecificVehicleTypes <- fread(system.file("extdata/mapCountrySpecificVehicleTypes.csv",
                                                       package = "mrtransport", mustWork = TRUE))
 
@@ -157,9 +154,9 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataSet, energyIntensity, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Energy intensity input data is incomplete")
+        stop("Energy intensity input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
-        stop("Unnecessary data is provided")
+        stop("Unnecessary data is provided: ", toolDescribeRows(check[is.na(check)]))
       } else if (length(unique(check$unit)) > 1) {
         stop("Something went wrong in generating energy intensity input data.
              Data does not have the same unit.")
@@ -218,9 +215,9 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataSet, annualMileage, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Annual mileage input data is incomplete")
+        stop("Annual mileage input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
-        stop("Unnecessary data is provided")
+        stop("Unnecessary data is provided: ", toolDescribeRows(check[is.na(check)]))
       } else if (length(unique(check$unit)) > 1) {
         stop("Something went wrong in generating annual mileage input data. Data does not have the same unit.")
       } else if (length(unique(check$variable)) > 1) {
@@ -284,9 +281,9 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataSet[period <= 2010], esDemand, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Historical energy service demand input data is incomplete")
+        stop("Historical energy service demand input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
-        stop("Unnecessary data is provided")
+        stop("Unnecessary data is provided: ", toolDescribeRows(check[is.na(check)]))
       } else if (length(unique(check$unit)) > 2) {
         stop("Something went wrong in generating historical energy service demand input data.
              Data does not have the same unit.")
@@ -296,6 +293,9 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       } else if (anyNA(esDemand) == TRUE) {
         stop("Historical energy service demand data includes NAs")
       }
+      # Reminder when sources change: every LDV 4W class must hold at least 2.5 % of the 2010 LDV 4W demand of its
+      # EDGE-T region (presence rule, see the help page of toolLDV4WclassPresence())
+      toolCheckLDV4WclassPresence(esDemand, ISOcountriesMap)
 
       quitteobj <- esDemand
     },
@@ -347,9 +347,9 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataSet, loadFactor, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Load factor input data is incomplete")
+        stop("Load factor input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
-        stop("Unnecessary data is provided")
+        stop("Unnecessary data is provided: ", toolDescribeRows(check[is.na(check)]))
       } else if (length(unique(check$unit)) > 2) {
         stop("Something went wrong in generating load factor input data. Data  unit.")
       } else if (length(unique(check$variable)) > 1) {
@@ -437,7 +437,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataCAPFleet, CAPEX, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("CAPEX input data for vehicle types that feature fleet tracking is incomplete")
+        stop("CAPEX input data for vehicle types that feature fleet tracking is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("CAPEX input data for vehicle types that feature fleet tracking includes unnecessary data")
       } else if (length(unique(check$unit)) > 1) {
@@ -499,7 +499,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataOPFleet, nonFuelOPEX, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Non fuel OPEX input data for vehicle types that feature fleet tracking is incomplete")
+        stop("Non fuel OPEX input data for vehicle types that feature fleet tracking is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("Non fuel OPEX input data for vehicle types that feature fleet tracking includes unnecessary data")
       } else if (length(unique(check$unit)) > 1) {
@@ -598,7 +598,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       byCols <- byCols[!byCols %in% c("value", "variable")]
       check[, sum := sum(value), by = eval(byCols)]
       if (nrow(check[is.na(value)]) > 0) {
-        stop("CAPEX input data for vehicle types that do not feature fleet tracking is incomplete")
+        stop("CAPEX input data for vehicle types that do not feature fleet tracking is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("CAPEX input data for vehicle types that do not feature fleet tracking includes unnecessary data")
       } else if (length(unique(check$unit)) > 1) {
@@ -679,7 +679,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       # Check whether data is complete
       check <- merge.data.table(completeDataOP, nonFuelOPEX, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Non fuel OPEX for vehicle types that do not feature fleet tracking is incomplete")
+        stop("Non fuel OPEX for vehicle types that do not feature fleet tracking is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("Non fuel OPEX for vehicle types that do not feature fleet tracking includes unnecessary data")
       } else if (length(unique(check$unit)) > 1) {
@@ -741,7 +741,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       completeDataSpeed <- completeDataSet[univocalName %in% filterEntries$trn_pass]
       check <- merge.data.table(completeDataSpeed, speedOfModes, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Speed of modes input data is incomplete")
+        stop("Speed of modes input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("Unnecessary data is provided for speed of modes")
       } else if (length(unique(check$unit)) > 1) {
@@ -789,7 +789,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       completeDataVOT <- completeDataSet[univocalName %in% filterEntries$trn_pass]
       check <- merge.data.table(completeDataVOT, VOT, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Value of time multiplier input data is incomplete")
+        stop("Value of time multiplier input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("Unnecessary data is provided for value of time multiplier")
       } else if (length(unique(check$unit)) > 1) {
@@ -859,7 +859,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       completeDataTVC <- completeDataSet[univocalName %in% filterEntries$trn_pass]
       check <- merge.data.table(completeDataTVC, timeValueCosts, all = TRUE)
       if (nrow(check[is.na(value)]) > 0) {
-        stop("Time value costs input data is incomplete")
+        stop("Time value costs input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check[is.na(check)]) > 0) {
         stop("Unnecessary data is provided for Time value costs")
       } else if (length(unique(check$unit)) > 1) {
@@ -940,7 +940,7 @@ calcEdgeTransportSAinputs <- function(subtype, SSPscen = "SSP2", IEAharm = TRUE)
       check1 <- merge.data.table(completeDataLDV, data, all = TRUE)
 
       if (nrow(check1[is.na(value)]) > 0) {
-        stop("Purchase price subsidies input data is incomplete")
+        stop("Purchase price subsidies input data is incomplete: ", toolDescribeRows(check[is.na(value)]))
       } else if (nrow(check1[is.na(check)]) > 0) {
         stop("Unnecessary data is provided for Purchase price subsidies")
       } else if (length(unique(check1$unit)) > 1) {
